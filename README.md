@@ -26,3 +26,39 @@ the other tests improve.
 Use the skill for work with observable consequences. A small passing
 trial is evidence about its cases. It cannot certify an arbitrary
 rewrite, a new model or an entire development project.
+
+## An executable comparison
+
+The optional `decision-check` crate is a small example for policies with
+five independent yes/no observations. Ask the solver for one Boolean
+expression. Supply the reference privately to the scorer. Compare every
+possible input, including those absent from the prompt. Equivalent
+expressions pass. A single disagreement produces the actual flags
+and the two outcomes. No model code runs on the host.
+
+For a toy input with both `a` and `b` required, the output is true in
+rows 3, 7, 11, 15, 19, 23, 27 and 31. The second command below reproduces
+that table. The third adds a spurious dependency on `c` and fails on
+four rows. The last rejects an incomplete expression.
+
+```console
+cargo test --release
+cargo run --release -- 88888888 'b & a'
+cargo run --release -- 88888888 'b & a & c'
+cargo run --release -- 88888888 'a &'
+```
+
+The draft interface accepts eight hex digits. Bit
+`a + 2b + 4c + 8d + 16e` is the desired result for that assignment.
+Write the rule with lower-case flags, `0`, `1`, parentheses and the
+operators `!`, `&`, `|` in decreasing precedence. ASCII whitespace
+is allowed. The limit is 192 UTF-8 bytes with at most twelve nested
+negations and parentheses. Exit status 0 means equality, 1 means a
+difference and 2 means invalid input. The library also accepts an
+independent Rust function via `Table::from_oracle`.
+
+Run the oracle and mutants before any comparison. Keep the table, code,
+guide and examples out of the model's filesystem. The exhaustive claim
+covers one finite rule with the declared semantics. A real application
+still needs tests that its observations mean what the rule assumes and
+that it enforces the decision at the appropriate time.

@@ -1,0 +1,9 @@
+[package]
+name = "decision-check"
+version = "0.1.0"
+edition = "2024"
+publish = false
+description = "Compare a five-input decision rule with a frozen table, offline"
+
+[lints.rust]
+unsafe_code = "forbid"
