@@ -98,7 +98,7 @@ impl Panel {
         }
         if !pending.is_empty() {
             return Err(format!(
-                "{} planned tasks are missing. Reconcile all four observations before calculating.",
+                "The task list has {} missing records. Reconcile all four observations before calculating.",
                 pending.len()
             ));
         }
