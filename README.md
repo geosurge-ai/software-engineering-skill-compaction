@@ -379,3 +379,45 @@ reading is missing, keep the same work order and its position.
 The example rejects missing, duplicate and malformed work orders
 with exit code 2. A complete calculation exits with 0 even if a
 task exceeds the allowance.
+
+## Does the solution depend on the order of the inputs?
+
+Give the same decision to two fresh sessions. In the second request,
+move the last observation to the front. Rename the five inputs
+in display order. Check that the task still makes sense without
+references to positions such as “the last observation”.
+
+Suppose a print run needs approved type, confirmed stock and a
+reserved press. Its colour and priority can vary independently and
+have no bearing on the decision.
+
+| Displayed name | First form | Second form |
+| --- | --- | --- |
+| a | Type approved | Priority raised |
+| b | Stock confirmed | Type approved |
+| c | Press reserved | Stock confirmed |
+| d | Colour requested | Press reserved |
+| e | Priority raised | Colour requested |
+
+Run [the order check](examples/reorder.rs) with the second form’s
+list of **original** labels in order, the private reference rule in
+the original labels, then the answers as written for the two forms.
+Use synthetic examples on the command line.
+
+```console
+cargo run --release --example reorder -- eabcd 'a & b & c' 'a & c & b' 'b & c & d'
+cargo run --release --example reorder -- eabcd 'a & b & c' 'a & b & c' 'a & b & c'
+```
+
+The first pair is exact on both forms. The second keeps the same
+letters but loses four rows. With type and stock ready, it would
+print an urgent job without a reservation and hold a routine job
+with one. Colour can take either value in both cases.
+
+The program maps each of the 32 rows back to the original meanings.
+It reports losses, gains and rows that were wrong twice. Exit code
+0 requires two exact decisions. Code 1 signals any disagreement
+with the reference. Code 2 means the comparison could not run.
+The example checks every possible permutation in its tests.
+A difference in one pair can also come from ordinary run variation.
+Test the same order twice as a control before attributing it to order.
