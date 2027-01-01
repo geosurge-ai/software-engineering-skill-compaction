@@ -7,15 +7,18 @@ enum ResultAt {
     Pass(NonZeroU32),
 }
 
-#[derive(Clone, Copy, PartialEq, Eq, Debug)]
+#[derive(Clone, PartialEq, Eq, Debug)]
 enum Step {
     Try(usize),
     Lock {
         index: usize,
         tokens: NonZeroU32,
         reversal: bool,
+        untested: Box<[usize]>,
     },
-    Retain,
+    Retain {
+        untested: Box<[usize]>,
+    },
 }
 
 struct Plan {
@@ -119,14 +122,20 @@ impl Plan {
                 _ => None,
             })
             .min();
+        let untested = tried
+            .iter()
+            .enumerate()
+            .filter_map(|(i, r)| r.is_none().then_some(i))
+            .collect();
         let Some((tokens, index)) = best else {
-            return Ok(Step::Retain);
+            return Ok(Step::Retain { untested });
         };
         let reversal = tried[high + 1..].contains(&Some(ResultAt::Hold));
         Ok(Step::Lock {
             index,
             tokens,
             reversal,
+            untested,
         })
     }
 }
@@ -140,19 +149,41 @@ fn decide(args: &[String]) -> Result<Step, String> {
     Plan::parse(original, count, first)?.replay(results.iter().map(String::as_str))
 }
 
+fn coverage(untested: &[usize], before: Option<usize>) {
+    if untested.is_empty() {
+        println!("Every proposed cut has a development result.");
+    } else {
+        println!("Untested cuts in development: {untested:?}.");
+        if let Some(index) = before {
+            let shorter = untested.partition_point(|i| *i < index);
+            if shorter > 0 {
+                println!(
+                    "Skipped cuts with fewer bytes than the lock: {:?}.",
+                    &untested[..shorter]
+                );
+            }
+        }
+    }
+}
+
 fn main() -> ExitCode {
     let args: Vec<_> = env::args().skip(1).take(68).collect();
     match decide(&args) {
         Ok(Step::Try(i)) => println!("Next development comparison uses cut {i}."),
-        Ok(Step::Retain) => println!("Keep the original. No tested cut passed."),
+        Ok(Step::Retain { untested }) => {
+            println!("Keep the original. No tested cut passed.");
+            coverage(&untested, None);
+        }
         Ok(Step::Lock {
             index,
             tokens,
             reversal,
+            untested,
         }) => {
             println!(
                 "Lock cut {index} at {tokens} tokens for fresh transfer. Lowest measured cost among tested passes."
             );
+            coverage(&untested, Some(index));
             if reversal {
                 println!(
                     "A longer cut failed after a shorter one passed. Treat untested lengths as unknown."
@@ -207,7 +238,8 @@ mod tests {
             Ok(Step::Lock {
                 index: 2,
                 tokens: NonZeroU32::new(120).unwrap(),
-                reversal: false
+                reversal: false,
+                untested: Box::new([3]),
             })
         );
         assert_eq!(
@@ -215,7 +247,35 @@ mod tests {
             Ok(Step::Lock {
                 index: 1,
                 tokens: NonZeroU32::new(150).unwrap(),
-                reversal: true
+                reversal: true,
+                untested: Box::new([3]),
+            })
+        );
+    }
+
+    #[test]
+    fn skipping_the_best_cut_need_not_produce_an_observed_reversal() {
+        let p = Plan::parse("800", "4", "1").unwrap();
+        assert_eq!(
+            p.replay(["1=hold", "2=315", "3=512"]),
+            Ok(Step::Lock {
+                index: 2,
+                tokens: NonZeroU32::new(315).unwrap(),
+                reversal: false,
+                untested: Box::new([0])
+            })
+        );
+        assert_eq!(
+            p.replay(["1=hold", "2=hold", "3=hold"]),
+            Ok(Step::Retain {
+                untested: Box::new([0])
+            })
+        );
+        let edge = Plan::parse("800", "64", "63").unwrap();
+        assert_eq!(
+            edge.replay(["63=hold"]),
+            Ok(Step::Retain {
+                untested: (0..63).collect()
             })
         );
     }
@@ -244,8 +304,9 @@ mod tests {
                         }
                     };
                     let passing = seen & mask;
+                    let untested = (0..n).filter(|i| seen & (1 << i) == 0).collect();
                     if passing == 0 {
-                        assert_eq!(decision, Step::Retain);
+                        assert_eq!(decision, Step::Retain { untested });
                     } else {
                         let j = passing.trailing_zeros() as usize;
                         let reversal = (j + 1..n).any(|i| (seen & !mask) & (1 << i) != 0);
@@ -254,7 +315,8 @@ mod tests {
                             Step::Lock {
                                 index: j,
                                 tokens: NonZeroU32::new(j as u32 + 1).unwrap(),
-                                reversal
+                                reversal,
+                                untested
                             }
                         );
                     }

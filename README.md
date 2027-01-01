@@ -148,9 +148,19 @@ cargo run --release --example next_cut -- 800 4 1 1=hold 2=315
 cargo run --release --example next_cut -- 800 4 1 1=hold 2=315 3=512
 ```
 
-The example locks cut 2 for unseen work. Cut 0 was never measured.
-Freeze the file hash alongside the results and do the transfer trial
-separately. If it fails, follow the fallback in your protocol.
+The example locks cut 2 for unseen work. The planner lists untested
+cuts and flags those shorter by bytes than the lock. Here it reports
+cut 0. Even a search with no visible reversal can miss a good short
+version. Freeze the file hash alongside the results and do the
+transfer trial separately. If it fails, follow the fallback in your
+protocol.
+
+To audit the shortcut, fix a rule for which skipped versions to
+check before testing any of them. For instance, take every untested
+version below the lock with no known omission or veto. Compare them
+on development tasks with fresh original, unaided and locked runs.
+Report the extra cost and any cheaper passes. Keep these separate
+from the transfer result. A new decision needs new holdouts.
 
 The next sequence illustrates why a single threshold can mislead.
 Cut 1 passes, the shorter cut fails and a longer neighbour fails too.
