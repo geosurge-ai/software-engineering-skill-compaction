@@ -63,3 +63,21 @@ decision in both rounds. Report the cases involving an invalid reply.
 The repeated tasks measure variability. They do not broaden coverage,
 let an editor retry to pass, or justify subtracting a baseline error
 rate from observed regressions.
+
+## Check sequences and the original's contribution
+
+Separate independent inputs from observations derived from state.
+For sequences, generate histories from a legal start. Compare the
+effects with a different representation of the contract. Replay a
+stale snapshot, a legitimate reversal, temporary refusal and duplicate
+submission. Confirm the guard accepts two equivalent implementations
+even if they disagree on impossible inputs. Name the exploration bound
+and who owns each transition.
+
+Within the full paired report, locate tasks an unaided session missed
+and the original repeatedly solved. Did the draft handle them both
+times, once or neither time? Inspect the reverse pattern too. Name the
+tasks and show the result without malformed pairs. Selecting tasks
+favourable to the original can magnify apparent losses by chance.
+Perfect unaided answers leave the contribution of the guide unresolved.
+Keep this diagnostic separate from any release test.

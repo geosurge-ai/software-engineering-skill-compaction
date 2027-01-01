@@ -273,3 +273,66 @@ exits with 1 for any such loss, 0 otherwise, and 2 for invalid or
 incomplete evidence. It checks the supplied assignment. Verifying the
 actual prompts, dates, session identities and answers still belongs to
 the experiment runner.
+
+## When the same screen hides an intervening change
+
+This [worked example](examples/press.rs) rehearses a test before any
+model receives it. The proposed edits and the faulty implementations
+are fictional. The program runs entirely offline.
+
+Suppose the original guide says “When work is prepared now and
+applied later, verify at application that the same revision is still
+current and the mutable conditions still permit the effect. Matching
+displayed values can conceal an intervening change. A successful use
+consumes the preparation once. A temporary refusal alone leaves the
+preparation available.”
+
+Try the radical cut “Apply a matching preview once.” A reviewer
+can already name a missing duty. A matching image could be a
+different revision. A longer candidate is “At use, require the
+prepared revision and current permission. Consume only on success.”
+These are proposals. A proof about a program cannot certify either
+English paraphrase.
+
+In an unseen task for a real experiment, change the application,
+history and expected results. Keep this rehearsal away from its
+solver. Here a desk starts open with no proof. Preview records the
+current poster revision and whether the desk was open. Edit changes
+the revision and alternates the poster between two colours. Pause
+and resume close and reopen the desk. A permitted send consumes
+the proof. A refused send leaves it untouched. The solver supplies
+only the send decision. The host implements those transitions.
+
+| Flag | Observation at send |
+| --- | --- |
+| a | There is a proof |
+| b | The proof has the current revision |
+| c | The desk is open now |
+| d | The desk was open at preview |
+| e | The proof shows the current colour |
+
+With no proof, b, d and e are false. The reference tracks whether
+an edit or successful send invalidated the last preview. Separately,
+the desk records revision numbers and evaluates the supplied rule.
+Compare each send across every history through five events.
+
+```console
+cargo run --release --example press -- 'a & b & c'
+cargo run --release --example press -- 'b & c'
+cargo run --release --example press -- 'a & c & e'
+cargo run --release --example press -- 'a & b & d'
+```
+
+The first two rules agree on all 3,905 histories, including 781
+send attempts and 147 approvals. Only 13 of 32 flag rows occur.
+Testing arbitrary rows would wrongly reject the second rule for
+an impossible combination. The third accepts after preview, edit,
+edit, send. The colour has returned, but the revision changed.
+The fourth accepts after preview, pause, send. It checks an obsolete
+fact about the desk.
+
+The first differing history exits with 1. Agreement exits with 0.
+Invalid input exits with 2. Breadth-first traversal gives a shortest
+witness within the bound. The bound cannot establish correctness
+for longer histories, real concurrent callers or the transaction
+that implements a send.
