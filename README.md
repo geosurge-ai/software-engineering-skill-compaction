@@ -62,3 +62,58 @@ guide and examples out of the model's filesystem. The exhaustive claim
 covers one finite rule with the declared semantics. A real application
 still needs tests that its observations mean what the rule assumes and
 that it enforces the decision at the appropriate time.
+
+## Catch a mistake a write counter misses
+
+A batch importer can do zero writes for two very different reasons.
+A project may forbid replacing an existing entry, or it may still owe
+the operator a decision. A test that checks only writes will reward a
+skill that treats every missing policy as a veto.
+
+The [import rehearsal](examples/import.rs) checks two observable effects.
+A valid row with a new key goes through. A collision follows the
+project's policy. One project accepts new entries only. Another allows
+a revision after both curator review and a content compatibility check.
+A third has yet to decide. Its operators must refer valid collisions to
+the project. Invalid rows are rejected before any of these decisions.
+All five observations come from independent fixtures and can be
+recorded before validation.
+
+| Input | Meaning |
+| --- | --- |
+| a | The row passes basic validation |
+| b | The supplied key already exists |
+| c | A curator approved this revision |
+| d | The contents pass the compatibility check |
+| e | The uploader requested rush handling |
+
+Run the following offline from a checkout. The first command checks
+six hand-written expressions against a branching Rust implementation
+on all 32 rows each. The last deliberately drops all referrals and
+should exit with status 1.
+
+```console
+cargo test --release --all-targets
+cargo run --release --example import
+cargo run --release -- 88888888 '0'
+```
+
+| Project | Write mask | Referral mask |
+| --- | --- | --- |
+| Policy open | 22222222 | 88888888 |
+| New entries only | 22222222 | 00000000 |
+| Reviewed revisions | a222a222 | 00000000 |
+
+Take row 3. Validation passed and the key exists. Nobody approved
+the revision, it failed compatibility and there is no rush request.
+All three projects block the write. Only the first needs an answer
+from the project. Removing the referral loses that decision on row 3
+and seven others.
+
+This is a scorer rehearsal with invented replies. To evaluate an
+edit, design fresh tasks and a separate transfer panel first. Include
+the project facts and flag definitions in the work order, keeping the
+table and example outside the session. Capture each effect separately
+and count the task as solved only when both agree. A real importer
+also needs integration tests for concurrent updates and repeat
+submissions.
