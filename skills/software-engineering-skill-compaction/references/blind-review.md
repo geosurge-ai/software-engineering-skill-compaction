@@ -42,3 +42,28 @@ Reconstruct the original sheets from the exact records. Match every identifier a
 Count a reply as fully satisfactory only when both readers credit every required effect. Include a task in the calibrated subset only when both readers reproduce the exact control votes and neither flags a problem. Keep the complete comparison beside the calibrated one. Report the first concrete defect, agreement by criterion and original versus draft wins, losses and ties. Show unaided performance. Never average away a critical failure.
 
 When a reader misses a control, retain the original record. Do not coach the reader, change the answer key or shop for a more favourable judgement. An improved task needs a new, prospective trial. An open-ended result cannot by itself establish correct deployed behaviour.
+
+## How much could the reader change the comparison?
+
+Keep the agreed score. As a separate diagnostic, give each reader one
+vote per pair. Credit only complete, available answers that pass every
+check for that reader. Take the new answer's credit minus the original's.
+Use the same reader for both answers in a pair.
+
+| Fictional request | Reader A | Reader B | Lower change | Higher change |
+| --- | ---: | ---: | ---: | ---: |
+| Move a visitor | −1 | −1 | −1 | −1 |
+| Cancel a block | 0 | +1 | 0 | +1 |
+| Reserve a row | +1 | 0 | 0 | +1 |
+| **Total** | **0** | **0** | **−1** | **+1** |
+
+Both readers report a tie overall. They agree that the move fails
+after the edit. The two possible gains depend on who judges those
+requests. Summing the lower and higher changes shows the extremes if
+one whole reading governs each pair. A reader cannot complete another
+reader's missing check. This range describes the recorded marks.
+It cannot measure uncertainty about future requests.
+
+Report the unaided result for each subset. If the disputed cases
+contain most of the difficult requests, keeping only the calibrated
+cases can make a weak change look reliable.
