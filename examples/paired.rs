@@ -1,50 +1,8 @@
 //! Offline tabulation. Use opaque task IDs and previously adjudicated outcomes.
 use std::{collections::BTreeMap, env, ffi::OsString, process::ExitCode};
 
-const MAX_CASES: usize = 1024;
-
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
-enum Outcome {
-    Pass,
-    Miss,
-    Invalid,
-}
-
-impl TryFrom<u8> for Outcome {
-    type Error = &'static str;
-    fn try_from(value: u8) -> Result<Self, Self::Error> {
-        match value {
-            b'p' => Ok(Self::Pass),
-            b'm' => Ok(Self::Miss),
-            b'i' => Ok(Self::Invalid),
-            b'?' => Err(
-                "A request is unconfirmed. Keep the reservation and resolve it before comparing.",
-            ),
-            _ => Err("Use p for a pass, m for a missed requirement or i for an unusable reply."),
-        }
-    }
-}
-
-#[derive(Clone, Debug, Eq, PartialEq, Ord, PartialOrd)]
-struct CaseId(String);
-
-impl TryFrom<&str> for CaseId {
-    type Error = &'static str;
-    fn try_from(text: &str) -> Result<Self, Self::Error> {
-        if !(1..=48).contains(&text.len())
-            || !text
-                .bytes()
-                .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'-')
-            || text.starts_with('-')
-            || text.ends_with('-')
-        {
-            return Err(
-                "Each task needs a unique ID of 1–48 lowercase letters, digits or internal hyphens, beginning with a letter or digit.",
-            );
-        }
-        Ok(Self(text.to_owned()))
-    }
-}
+mod judged;
+use judged::{CaseId, MAX_CASES, Outcome};
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 struct Matched {
@@ -183,7 +141,7 @@ fn run() -> Result<ExitCode, String> {
     summary.all.row("All matched tasks");
     summary.usable.row("Both guided replies usable");
     for id in &summary.losses {
-        println!("Inspect lost task {}", id.0);
+        println!("Inspect lost task {}", id.label());
     }
     Ok(if summary.losses.is_empty() {
         ExitCode::SUCCESS
@@ -227,7 +185,7 @@ mod tests {
                 both_failed: 1
             }
         );
-        assert_eq!(data.losses, [CaseId("late".to_owned())]);
+        assert_eq!(data.losses, [CaseId::try_from("late").unwrap()]);
     }
 
     #[test]
