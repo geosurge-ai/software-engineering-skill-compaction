@@ -117,3 +117,46 @@ table and example outside the session. Capture each effect separately
 and count the task as solved only when both agree. A real importer
 also needs integration tests for concurrent updates and repeat
 submissions.
+
+## Pick the next cut
+
+Order independently usable candidates by increasing bytes and number
+them from zero. Pick a dramatic first cut before looking at scores.
+The offline example accepts the original measured token cost, number
+of candidates (1–64), starting index and the completed comparisons in
+order. It makes no model calls. Supply a positive integer token cost
+only when the candidate passed every development check. Use `hold`
+for a veto or a failed check. An interrupted submission is unresolved.
+Stop and recover the ledger before continuing.
+
+Suppose four versions compete with an 800-token original. Start
+at cut 1. It fails. The next comparison passes at 315 tokens. A
+longer neighbour passes at 512.
+
+```console
+cargo run --release --example next_cut -- 800 4 1
+cargo run --release --example next_cut -- 800 4 1 1=hold
+cargo run --release --example next_cut -- 800 4 1 1=hold 2=315
+cargo run --release --example next_cut -- 800 4 1 1=hold 2=315 3=512
+```
+
+The example locks cut 2 for unseen work. Cut 0 was never measured.
+Freeze the file hash alongside the results and do the transfer trial
+separately. If it fails, follow the fallback in your protocol.
+
+The next sequence illustrates why a single threshold can mislead.
+Cut 1 passes, the shorter cut fails and a longer neighbour fails too.
+
+```console
+cargo run --release --example next_cut -- 800 4 1 1=147 0=hold 2=hold
+```
+
+The planner flags the reversal. It bisects the remaining interval,
+checks the next longer neighbour if missing and chooses the least
+measured cost among tested passes, breaking ties by lower index.
+No tested pass means keep the original. Exit status 2 rejects
+invalid inputs, an unexpected index or an attempt to continue a
+completed search. The example assumes integer costs measured on the
+same basis. It cannot verify your observations or decide whether a
+written obligation survived. See the [experiment protocol](skills/software-engineering-skill-compaction/references/protocol.md)
+for those checks.
