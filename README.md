@@ -28,6 +28,13 @@ Use the skill for work with observable consequences. A small passing
 trial is evidence about its cases. It cannot certify an arbitrary
 rewrite, a new model or an entire development project.
 
+## Follow one complete trial
+
+[Work through the shipping decision](walkthrough.md) from the first
+radical cut to the final fallback. All counts and replies are fictional.
+The commands run locally. A model that dispatches the right shipments
+can still lose a request that needs a human decision.
+
 ## An executable comparison
 
 The optional `decision-check` crate is a small example for policies with
