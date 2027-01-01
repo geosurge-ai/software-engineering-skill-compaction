@@ -212,7 +212,7 @@ the old reply had the wrong format. It also loses a late update that
 the original handled correctly.
 
 ```console
-cargo run --release --example paired -- new=ppp redo=mip moved=mip late=mpm unset=mmm
+cargo run --release --example paired -- --expect new,redo,moved,late,unset new=ppp redo=mip moved=mip late=mpm unset=mmm
 ```
 
 [The paired comparison](examples/paired.rs) takes an opaque ID and
@@ -235,8 +235,14 @@ lost case. This example exits with 1 on any paired loss, 0 with
 no losses and 2 on invalid or incomplete input. Even joint failure
 on every task has zero paired losses. Check the original quality
 floor, source obligations, task coverage and measured input cost
-separately. The program accepts prior judgements. It cannot verify
-the prompt identities or notice a task missing from all three arms.
+separately.
+
+Freeze the assignment before sending the requests. Pass its exact
+IDs with `--expect`, as above. The comparison rejects missing,
+duplicate and unexpected IDs even if a task went missing in all
+three arms. Omitting `--expect` lets you explore partial results
+without a completeness check. The program accepts prior judgements
+and cannot verify the prompt identities or the date of the assignment.
 
 ## Would the same instruction lose to itself?
 

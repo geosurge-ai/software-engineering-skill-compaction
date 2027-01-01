@@ -1,12 +1,7 @@
 //! Four matched observations, one predeclared task list, no model credentials.
 mod judged;
-use judged::{CaseId, MAX_CASES, Outcome};
-use std::{
-    collections::{BTreeMap, BTreeSet},
-    env,
-    ffi::OsString,
-    process::ExitCode,
-};
+use judged::{Assignment, CaseId, MAX_CASES, Outcome};
+use std::{collections::BTreeMap, env, ffi::OsString, process::ExitCode};
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 enum Change {
@@ -61,19 +56,7 @@ impl Panel {
         let plan = args
             .next()
             .ok_or("Supply the frozen task IDs separated by commas, then ID=pppp for each task.")?;
-        let mut pending = BTreeSet::new();
-        for entry in plan
-            .to_str()
-            .ok_or("The task list must use ASCII IDs.")?
-            .split(',')
-        {
-            if pending.len() >= MAX_CASES {
-                return Err(format!("Plan too large. Supply at most {MAX_CASES} tasks."));
-            }
-            if !pending.insert(CaseId::try_from(entry)?) {
-                return Err("The task list repeats an ID. Check the original assignment.".into());
-            }
-        }
+        let assigned = Assignment::parse(&plan)?;
         let mut rows = BTreeMap::new();
         for (i, arg) in args.enumerate() {
             let (id, values) = arg
@@ -86,7 +69,7 @@ impl Panel {
                     )
                 })?;
             let key = CaseId::try_from(id)?;
-            if !pending.remove(&key) {
+            if i >= MAX_CASES || rows.contains_key(&key) {
                 return Err(format!(
                     "Record {} is duplicated or outside the task list. Check the assignment before calculating.",
                     i + 1
@@ -96,12 +79,7 @@ impl Panel {
                 .map_err(|why| format!("Record {} could not be counted. {why}", i + 1))?;
             rows.insert(key, answers);
         }
-        if !pending.is_empty() {
-            return Err(format!(
-                "The task list has {} missing records. Reconcile all four observations before calculating.",
-                pending.len()
-            ));
-        }
+        assigned.finish(rows.keys())?;
         Ok(Self(rows))
     }
     fn counts(&self) -> [Counts; 4] {

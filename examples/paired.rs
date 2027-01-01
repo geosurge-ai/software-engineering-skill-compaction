@@ -2,7 +2,7 @@
 use std::{collections::BTreeMap, env, ffi::OsString, process::ExitCode};
 
 mod judged;
-use judged::{CaseId, MAX_CASES, Outcome};
+use judged::{Assignment, CaseId, MAX_CASES, Outcome};
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
 struct Matched {
@@ -68,14 +68,24 @@ struct Study(BTreeMap<CaseId, Matched>);
 
 impl Study {
     fn load<T: Into<OsString>>(items: impl IntoIterator<Item = T>) -> Result<Self, String> {
+        let mut items = items.into_iter().map(Into::into).peekable();
+        let assignment = if items.peek().is_some_and(|s| s == "--expect") {
+            items.next();
+            Some(Assignment::parse(
+                &items
+                    .next()
+                    .ok_or("Supply comma-separated task IDs after --expect.")?,
+            )?)
+        } else {
+            None
+        };
         let mut study = Self::default();
-        for (i, text) in items.into_iter().enumerate() {
+        for (i, raw) in items.enumerate() {
             if i >= MAX_CASES {
                 return Err(format!(
                     "This example accepts at most {MAX_CASES} tasks. No totals were calculated."
                 ));
             }
-            let raw = text.into();
             let text = raw.to_str().ok_or_else(|| {
                 format!(
                     "Task {} is not UTF-8. Use opaque ASCII IDs and outcomes.",
@@ -90,6 +100,9 @@ impl Study {
                     i + 1
                 ));
             }
+        }
+        if let Some(plan) = assignment {
+            plan.finish(study.0.keys())?;
         }
         if study.0.is_empty() {
             return Err("Expected at least one matched task. Try task-one=mpm.".to_owned());
@@ -160,6 +173,27 @@ fn main() -> ExitCode {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn published_assignment_detects_a_missing_task_even_with_balanced_arms() {
+        let trial = Study::load(["--expect", "late,early", "early=ppp", "late=mpm"]).unwrap();
+        assert_eq!(trial.summary().all.lost, 1);
+        assert!(
+            Study::load(["--expect", "late,early", "early=ppp"])
+                .unwrap_err()
+                .contains("missing")
+        );
+        assert!(
+            Study::load(["--expect", "late,early", "early=ppp", "other=mpm"])
+                .unwrap_err()
+                .contains("outside")
+        );
+        assert!(
+            Study::load(["--expect", "late,late", "late=ppp"])
+                .unwrap_err()
+                .contains("repeats")
+        );
+        assert!(Study::load(["--expect"]).is_err());
+    }
     #[test]
     fn two_format_recoveries_can_mask_a_lost_decision() {
         let data = Study::load(["new=ppp", "redo=mip", "moved=mip", "late=mpm", "unset=mmm"])
