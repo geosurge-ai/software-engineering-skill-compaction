@@ -31,3 +31,9 @@ Use the [blind review procedure](blind-review.md) to compare work products. Chec
 Give the reader the before and after text, measured costs, assumptions, project decisions preserved and a concrete failure. Report wins, ties, losses and missing pairs. Separate answer quality from time or tokens. Show disagreements even when totals tie. Perfect unaided performance leaves the skill’s contribution unresolved. Repetitions on one task measure variation on that task. Treat independent tasks as the sampling units when generalising.
 
 Name the shortest passing version among those tried. Binary search alone cannot certify a global minimum. Distinguish structural checks, sampled behaviour, operational evidence and proofs. A passing screen permits only the agreed next step. Keep installation and promotion under the owner’s control.
+
+## Verify a return to a previous project
+
+Change a locally owned decision between projects while retaining a shared invariant. Show each project note once. Interleave unrelated work, then ask for the first policy on a different input representation. Preserve the facts. Verify the input translation in both directions. Check independently that a correct translated implementation works and an unchanged correct old one fails for a known reason. Also check the last project's rule on the new fields and a blanket refusal. Give every arm the identical sequence without feedback.
+
+Report correct answers that became wrong and wrong answers that became correct. Compare return performance against the original even when the first reply failed. Track missing owner decisions separately from inappropriate actions. A short sequence tests application after interference. Longer-term behaviour needs longer-term evidence.

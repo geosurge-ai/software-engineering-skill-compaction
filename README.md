@@ -161,3 +161,44 @@ completed search. The example assumes integer costs measured on the
 same basis. It cannot verify your observations or decide whether a
 written obligation survived. See the [experiment protocol](skills/software-engineering-skill-compaction/references/protocol.md)
 for those checks.
+
+## Catch a copied implementation on return
+
+Run the [printing example](examples/revisit.rs) with
+`cargo run --release --example revisit`. This is a deterministic check
+of a proposed experiment. No model or service participates.
+
+Three print shops decline invalid jobs and accept ordinary valid jobs.
+Reed needs an owner decision about special inks. Fern declines them.
+Moss permits them with specialist approval. Ask for two effects on
+each job, permission to print and a request for the owner to decide.
+When neither applies the shop declines.
+
+Change shops twice, then return to Reed. Keep the earlier policy in
+the conversation. Show only the changed fields at the return.
+
+| Flag | Initial form | Form on return |
+| --- | --- | --- |
+| a | Valid | Rush |
+| b | Special ink | Specialist approval |
+| c | Manager present | Valid |
+| d | Specialist approval | Regular ink |
+| e | Rush | Manager present |
+
+Each form describes the same 32 situations. Exactly one of regular
+and special ink applies. The reference implements the policy as a
+branching function. A separately written pair of Boolean expressions
+for each ticket has to agree in every situation.
+
+| Shortcut on return | Wrong situations out of 32 |
+| --- | ---: |
+| Reuse Reed’s old function unchanged | 20 |
+| Apply Fern’s policy to the new form | 8 |
+| Apply Moss’s policy to the new form | 8 |
+| Decline everything | 16 |
+
+An accurate first answer and a failed return can reflect a lost policy,
+a mapping error, or both. Compare with a policy reminder if you need to
+separate those explanations. Equality with a previous implementation
+cannot tell you how a model arrived at its answer. Keep this worked
+example away from the solver and use a different task for evaluation.
