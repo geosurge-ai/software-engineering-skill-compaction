@@ -9,7 +9,8 @@ engineering decision? This skill walks an editor through a controlled
 comparison and shows where a shorter version needs to stay in review.
 
 [Read the skill](skills/software-engineering-skill-compaction/SKILL.md) ·
-[Design a trial](skills/software-engineering-skill-compaction/references/protocol.md)
+[Design a trial](skills/software-engineering-skill-compaction/references/protocol.md) ·
+[Check the readers](skills/software-engineering-skill-compaction/references/blind-review.md)
 
 Copy the directory under `skills/` into your client's skill directory,
 or point your editor at its `SKILL.md`. The editor reads the protocol.

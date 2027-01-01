@@ -22,6 +22,10 @@ Give each arm the same problem, starting state, project notes, tools, time and s
 
 Choose on development data and a semantic review only. Freeze the exact bytes. Run one fresh comparison with the full instruction and an unaided control. Test the actual integration and a follow-up change after intervening work when claiming resistance to drift. If a candidate fails, use the predeclared backup on fresh material or retain the original. Once reviewed, a holdout is development data for future attempts.
 
+## When the work has many good answers
+
+Use the [blind review procedure](blind-review.md) to compare work products. Check readers with hidden examples and show disputed results. Keep answer controls out of the solver's context.
+
 ## Report what changed
 
 Give the reader the before and after text, measured costs, assumptions, project decisions preserved and a concrete failure. Report wins, ties, losses and missing pairs. Separate answer quality from time or tokens. Show disagreements even when totals tie. Perfect unaided performance leaves the skill’s contribution unresolved. Repetitions on one task measure variation on that task. Treat independent tasks as the sampling units when generalising.
