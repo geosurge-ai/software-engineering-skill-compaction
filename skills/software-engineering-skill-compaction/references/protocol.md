@@ -37,3 +37,14 @@ Name the shortest passing version among those tried. Binary search alone cannot 
 Change a locally owned decision between projects while retaining a shared invariant. Show each project note once. Interleave unrelated work, then ask for the first policy on a different input representation. Preserve the facts. Verify the input translation in both directions. Check independently that a correct translated implementation works and an unchanged correct old one fails for a known reason. Also check the last project's rule on the new fields and a blanket refusal. Give every arm the identical sequence without feedback.
 
 Report correct answers that became wrong and wrong answers that became correct. Compare return performance against the original even when the first reply failed. Track missing owner decisions separately from inappropriate actions. A short sequence tests application after interference. Longer-term behaviour needs longer-term evidence.
+
+## Separate answer format from a lost decision
+
+Compare matched tasks first. A completed unusable reply fails the task.
+Also tabulate pairs with usable answers on both sides. A format change
+can account for an apparent gain while a required effect disappears.
+Label this second comparison as conditional and report how many pairs
+it drops. Do not mix in unconfirmed attempts. List the exact losses,
+both-pass and both-fail counts. Compare those IDs with the frozen
+assignment before interpreting the totals. A net improvement cannot
+waive a hard loss.

@@ -202,3 +202,38 @@ a mapping error, or both. Compare with a policy reminder if you need to
 separate those explanations. Equality with a previous implementation
 cannot tell you how a model arrived at its answer. Keep this worked
 example away from the solver and use a different task for evaluation.
+
+## When the higher score hides a broken decision
+
+A team tests a shorter rule for scheduling catalogue updates. In this
+fictional set the old guidance gets two of five requests right. The
+new guidance gets three. The new version handles two requests where
+the old reply had the wrong format. It also loses a late update that
+the original handled correctly.
+
+```console
+cargo run --release --example paired -- new=ppp redo=mip moved=mip late=mpm unset=mmm
+```
+
+[The paired comparison](examples/paired.rs) takes an opaque ID and
+three outcomes per task, in order of unaided, original and draft.
+Use `p` for pass, `m` for a missed requirement and `i` for an
+observed unusable reply. An unconfirmed submission `?` stops the
+calculation. Reconcile it before drawing a conclusion. Use up to
+1,024 distinct IDs of 1–48 lowercase ASCII letters, digits and
+internal hyphens. Keep credentials, raw replies and project names
+out of command arguments.
+
+| Comparison | Tasks | Wins | Losses | Both passed | Both failed |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| All matched tasks | 5 | 2 | 1 | 1 | 1 |
+| Both guided replies usable | 3 | 0 | 1 | 1 | 1 |
+
+The second row drops two cases and answers a different question.
+A user still needs a usable answer. Keep both rows and inspect the
+lost case. This example exits with 1 on any paired loss, 0 with
+no losses and 2 on invalid or incomplete input. Even joint failure
+on every task has zero paired losses. Check the original quality
+floor, source obligations, task coverage and measured input cost
+separately. The program accepts prior judgements. It cannot verify
+the prompt identities or notice a task missing from all three arms.
