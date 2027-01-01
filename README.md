@@ -17,6 +17,12 @@ or point your editor at its `SKILL.md`. The editor reads the protocol.
 The model doing the engineering work should see only its assigned
 guidance and task.
 
+With Nix, run `nix eval --raw .#lib.skill` in a checkout to locate the
+guide and both references. Use `nix eval --raw .#lib.skills` for the
+parent directory if your client discovers guides by name. Pin the
+commit used for a trial and record its digest before collecting replies.
+Verify the packaged files with `nix eval --raw --file tests/packaging.nix`.
+
 For example, consider shortening a rule for a batch importer. Check
 the number of records after a retry, an interrupted commit and an
 empty upload. Give two projects different rules for duplicate records.
