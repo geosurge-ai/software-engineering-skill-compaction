@@ -237,3 +237,39 @@ on every task has zero paired losses. Check the original quality
 floor, source obligations, task coverage and measured input cost
 separately. The program accepts prior judgements. It cannot verify
 the prompt identities or notice a task missing from all three arms.
+
+## Would the same instruction lose to itself?
+
+Consider a fictional clock importer. Its four tasks cover a duplicate
+timestamp, an omitted zone, a valid local correction and an interrupted
+save. Freeze the four IDs before comparison. Use the same task and
+rendering for each repeat, with a fresh session. The first example
+emits the table below and exits with status 1. The second catches
+a missing task and exits with status 2.
+
+```console
+cargo run --release --example repeat -- a,b,c,d a=pmpm b=ppmm c=mpmp d=pipp
+cargo run --release --example repeat -- a,b,c,d a=pmpm b=ppmm c=mpmp
+```
+
+[The repeat comparison](examples/repeat.rs) reads the entire planned
+ID list first. Each result gives the original, draft, repeated
+original and repeated draft, in that order. Use the same one-letter
+outcomes and opaque IDs as in the paired comparison. Each row counts
+a win or loss for the later or edited answer relative to its partner.
+
+| Comparison | Wins | Losses | Ties | Pairs with invalid replies | Losses with both usable |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Unchanged original | 0 | 1 | 3 | 0 | 1 |
+| Unchanged draft | 1 | 1 | 2 | 1 | 1 |
+| First edit comparison | 1 | 2 | 1 | 1 | 1 |
+| Repeated edit comparison | 1 | 1 | 2 | 0 | 1 |
+
+The draft missed the duplicate in both rounds. It handled the local
+correction both times. On the missing zone both conditions failed
+when repeated. The interrupted save produced one invalid answer.
+Inspect every editing loss, including one that disappears. The example
+exits with 1 for any such loss, 0 otherwise, and 2 for invalid or
+incomplete evidence. It checks the supplied assignment. Verifying the
+actual prompts, dates, session identities and answers still belongs to
+the experiment runner.

@@ -48,3 +48,18 @@ it drops. Do not mix in unconfirmed attempts. List the exact losses,
 both-pass and both-fail counts. Compare those IDs with the frozen
 assignment before interpreting the totals. A net improvement cannot
 waive a hard loss.
+
+## Ask how often an unchanged instruction loses to itself
+
+Predeclare a repeat before seeing its results. Hold both original and
+locked draft fixed. Reissue identical prompts once in fresh isolated
+sessions. Verify task identity, rendered prompts, settings, session
+separation and answer keys. Counterbalance order and record the time
+window. Block the analysis if an assigned case is missing.
+
+Compare the original with its repeat and the draft with its repeat.
+Then compare the edit in each round. Identify any loss at the same
+decision in both rounds. Report the cases involving an invalid reply.
+The repeated tasks measure variability. They do not broaden coverage,
+let an editor retry to pass, or justify subtracting a baseline error
+rate from observed regressions.
