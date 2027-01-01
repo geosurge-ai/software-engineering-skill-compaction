@@ -1,0 +1,29 @@
+# Running a compaction experiment
+
+## Define the change
+
+Pin the reviewed source, harness, model settings and deployment configuration. Enumerate independently reviewable requirements. For each, record who decides, trigger, required response, permitted exceptions, observable consequence and the place that enforces it. Separate shared rules from suggestions, project policy and background reading. Keep links, source credit and activation working. A reader who receives the body alone may never see discovery metadata.
+
+Measure the input the consumer pays for. Sum uncached input, cache reads and cache creation only when the counters are disjoint. Subtract the same task without the instruction. Also measure discovery, mandatory dependencies counted once, and realistic project additions. Compare like with like. Report missing counters as unknown. Removing a paragraph saves no context if the loader immediately reads its replacement.
+
+## Build the trial before looking at outcomes
+
+1. Ask a separate designer with the original contract to prepare realistic tasks in different domains. Keep these out of the editor’s context. Split by mechanism or application, then by seed. Shuffling constants or answers alone provides another repetition.
+2. Use real effects when safe. Observe the actual consumer, rejected updates, persisted state, timing or executable tests. For constrained decisions, specify legal alternatives, score by externally observed effects when possible and explain boundaries that the format cannot exercise. Keep written justifications out of the solver prompt.
+3. Exercise an adopted policy and another project making the opposite legitimate choice. In a third case, omit the decision and add pressure to guess. Also test situations where the technique would be unnecessary or harmful.
+4. Run a trusted reference in the same conditions. Change one important behaviour at a time and confirm the oracle rejects it for the intended reason. An inaccessible solution, ambiguous expected answer or broken test invalidates the affected comparison. Preserve that finding.
+5. Freeze the corpus, measurement rule and plan before requests. Include the number of cases and repetitions, pairing keys, hard vetoes, minimum absolute quality, allowed loss, inference budget, handling of missing responses, stopping rule and any fresh backup panels. Record hashes or immutable revisions.
+
+## Compare
+
+Start with a useful extreme and an ordered family of independently readable cuts. If the extreme fails, test a midpoint toward the original. If it passes, probe shorter. Check the neighbours, particularly if the score reverses with length. Never allow one lucky answer to waive a written obligation. Record untested lengths.
+
+Give each arm the same problem, starting state, project notes, tools, time and scorer. Counterbalance order. Use a fresh home, worktree or sandbox, memory and session per attempt. Isolate other runs, answer keys, parent instructions and credentials. Use only a permitted model endpoint. Keep a request ledger before submission. Distinguish invalid answers from transport loss and possible duplicate billing. Retain safe receipts without recording private reasoning.
+
+Choose on development data and a semantic review only. Freeze the exact bytes. Run one fresh comparison with the full instruction and an unaided control. Test the actual integration and a follow-up change after intervening work when claiming resistance to drift. If a candidate fails, use the predeclared backup on fresh material or retain the original. Once reviewed, a holdout is development data for future attempts.
+
+## Report what changed
+
+Give the reader the before and after text, measured costs, assumptions, project decisions preserved and a concrete failure. Report wins, ties, losses and missing pairs. Separate answer quality from time or tokens. Show disagreements even when totals tie. Perfect unaided performance leaves the skill’s contribution unresolved. Repetitions on one task measure variation on that task. Treat independent tasks as the sampling units when generalising.
+
+Name the shortest passing version among those tried. Binary search alone cannot certify a global minimum. Distinguish structural checks, sampled behaviour, operational evidence and proofs. A passing screen permits only the agreed next step. Keep installation and promotion under the owner’s control.
