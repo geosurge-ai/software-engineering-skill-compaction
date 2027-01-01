@@ -81,3 +81,38 @@ tasks and show the result without malformed pairs. Selecting tasks
 favourable to the original can magnify apparent losses by chance.
 Perfect unaided answers leave the contribution of the guide unresolved.
 Keep this diagnostic separate from any release test.
+
+## Keep the allowance separate from the saving
+
+Choose one deployed reading path at a time. Capture the introduction,
+activated bodies and mandatory references in actual order, after
+overlays and local replacements. Count each load as often as the
+client does. Never add alternative paths together. Inspect what was
+actually read, including the last project instruction. Put a distinct
+decision at the end and check that the model follows it.
+
+Reserve a shared and local guidance allowance. For each task subtract
+the matching unaided cost from the guided total. Subtract that
+increment from the allowance. Keep negative room and identify any
+truncation. For savings, subtract the two guided counts on the same
+task before summarising across tasks. Costs can move in opposite
+directions. Missing readings leave affected differences unknown.
+Repeat after adding representative local instructions. Label
+reconstructed inputs and actual loader measurements separately.
+
+## Check a correction without selecting on old failures
+
+Preserve the previous decision, prompt and answer, including failures.
+Give an editor only the policy and independent wording objections.
+Freeze the correction once. Have a separate reader look for both lost
+duties and new requirements. A failed correction keeps the original.
+Use independently authored tasks in new settings for a new decision.
+Keep the earlier loss on record.
+
+Separately, repeat the earlier tasks with the original and the selected
+files. Verify the original request matches exactly, swapping only the
+instructions for its pair. Include unchanged pairs as controls. Check
+the old losses first. Was the new original still right? Was the selected
+file right? If both missed, there is still a failure to inspect.
+Reusing a known task cannot provide a fresh holdout. Never use that
+diagnostic to pick another candidate.

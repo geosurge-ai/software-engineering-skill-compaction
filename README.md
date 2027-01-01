@@ -336,3 +336,40 @@ Invalid input exits with 2. Breadth-first traversal gives a shortest
 witness within the bound. The bound cannot establish correctness
 for longer histories, real concurrent callers or the transaction
 that implements a send.
+
+## How much space remains for a project?
+
+Run the [room example](examples/room.rs) for **one load path**.
+The following counts are fictional. Give the shared instructions
+and project rules a 450-token allowance after reserving everything
+else. Use three matched work orders, A, B and C. Each has one
+unaided reading, one with the original and one with the draft,
+in that order. Write each reading as three disjoint token counts
+`uncached+cache_read+cache_creation`. Use `?` for incomplete usage.
+Do not add a cache field to a total that already includes it.
+
+```console
+cargo run --release --example room -- 450 A=10+0+0/300+100+10/495+0+0 B=50+0+0/880+0+0/850+0+0 C=20+0+0/480+0+0/420+0+0
+```
+
+| Tokens | A | B | C | Median |
+| --- | ---: | ---: | ---: | ---: |
+| Original above unaided | 400 | 830 | 460 | 460 |
+| Draft above unaided | 485 | 800 | 400 | 485 |
+| Original minus draft | −85 | 30 | 60 | 30 |
+| Room for project rules with the draft | −35 | −350 | 50 | −35 |
+
+Subtracting the medians gives a loss of 25. Subtracting **on each
+matched order first** gives a median saving of 30. A still costs
+85 extra tokens. Only C leaves room for local guidance under this
+allowance. Inspect the worst case as well as the typical change.
+Run the actual loader again with project instructions present before
+claiming they fit. This calculation alone cannot verify activation,
+quality, or whether the client truncated important text.
+
+Missing values stay unknown only where needed. A missing unaided
+count still permits comparing two measured prompts directly. When a
+reading is missing, keep the same work order and its position.
+The example rejects missing, duplicate and malformed work orders
+with exit code 2. A complete calculation exits with 0 even if a
+task exceeds the allowance.
