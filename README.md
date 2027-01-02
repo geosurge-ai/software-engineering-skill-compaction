@@ -133,6 +133,38 @@ and count the task as solved only when both agree. A real importer
 also needs integration tests for concurrent updates and repeat
 submissions.
 
+## Would these cases catch the missing exception?
+
+In the [worked example](walkthrough.md), the first shipping desk must
+accept a valid oversize shipment with approval and decline it without
+approval. Try two plausible defects. One always declines large loads.
+The other sends every valid shipment. A sample that contains only the
+unapproved case cannot detect the first defect.
+
+```console
+cargo run --release --example witnesses -- a2a2a2a2 ffffffff 00000008 'a & !b' a
+cargo run --release --example witnesses -- a2a2a2a2 ffffffff 00000088 'a & !b' a
+```
+
+The first command exits 1. Its one case is row 3, with no approval.
+The second adds row 7, a valid approved exception, and exits 0.
+The two faults now have separate witnesses.
+
+The arguments are three eight-digit hexadecimal masks and one to
+32 faulty rules. Use the same bit numbering as the reference table.
+Supply the correct decision on each row, then the reachable rows,
+then the sampled rows. Derive reachability independently. Sampling an
+impossible state or giving a malformed rule stops with status 2.
+
+For each fault, **reachable** shows where it differs from the reference,
+**sampled** shows which differences the sample detects and **exclusive**
+shows where this fault alone would be visible among the supplied rules.
+Shared witnesses can catch several defects without telling them apart.
+Status 1 means at least one fault went undetected. A fault that has no
+reachable difference calls for reviewing the proposed test or model.
+A full set of witnesses says nothing about a duty nobody represented
+or whether the example transfers to a new setting.
+
 ## Pick the next cut
 
 Order independently usable candidates by increasing bytes and number

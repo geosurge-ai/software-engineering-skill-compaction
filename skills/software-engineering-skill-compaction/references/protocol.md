@@ -150,3 +150,23 @@ only the instructions and a new task should try to solve it by
 copying or renaming an example. Retain the finding, including any
 repair made before the first answer. A later discovery limits what
 the existing scores can establish.
+
+## Can a test expose the particular wording change?
+
+For each contested passage, name a realistic implementation that would
+be allowed by one reading but ruled out by the other. Hold other choices
+fixed. If no reachable state distinguishes their effects, report that
+gap. For an added restriction, include a valid action that the new text
+could wrongly forbid.
+
+Give a fresh designer the original and the relevant passage. Withhold
+the objection, edits and earlier attempts. Have a separate reader solve
+the resulting task without the key. Ask which wrong alternatives could
+be rejected specifically because of the passage. Set aside tenuous
+links when reporting direct coverage. Repair genuine ambiguity before
+any submissions. Preserve the earlier wording and get a new reading.
+
+Show every application but count a duty once. State how repeated cases
+combine before making requests. Report the intended failure separately
+from unrelated wrong answers and unusable results. A perfect score on
+another part of the guide cannot resolve an untested disagreement.
