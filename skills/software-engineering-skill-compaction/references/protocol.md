@@ -22,6 +22,28 @@ Give each arm the same problem, starting state, project notes, tools, time and s
 
 Choose on development data and a semantic review only. Freeze the exact bytes. Run one fresh comparison with the full instruction and an unaided control. Test the actual integration and a follow-up change after intervening work when claiming resistance to drift. If a candidate fails, use the predeclared backup on fresh material or retain the original. Once reviewed, a holdout is development data for future attempts.
 
+## If a request stops answering
+
+Set a hard limit and a separate time to check progress. A quiet
+process can still be working. Check an independent signal such as
+an accepted step or a changing output count. Stop dependent work
+as soon as the owner confirms a terminal fault. A timeout alone
+cannot establish whether a request ran or a write committed.
+
+Keep the reservation, exact input digest, verified replies and the
+reason for stopping. Check for a completed result, a live worker
+and possible charges before replacing an attempt. Resolve uncertain
+effects with the owner. Never rerun a scored answer. Preserve a new
+archive and decision before each permitted replacement. Keep its
+original position, input, settings and limit. Count every submission
+against the budget. Stop at the agreed bound and mark any remaining
+gap unobserved. Also report the comparison excluding affected tasks.
+
+Check each archive against the next submission. If attempts one and
+two time out at the same position, the third succeeds and both
+archives predate the third attempt, the first archive might still
+have arrived after the second attempt. Record that exception.
+
 ## When the work has many good answers
 
 Use the [blind review procedure](blind-review.md) to compare work products. Check readers with hidden examples and show disputed results. Keep answer controls out of the solver's context.
