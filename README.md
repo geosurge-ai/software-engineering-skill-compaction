@@ -13,6 +13,16 @@ comparison and shows where a shorter version needs to stay in review.
 [Copy the trial sheet](trial-sheet.md) ·
 [Check the readers](skills/software-engineering-skill-compaction/references/blind-review.md)
 
+| Question | Worked examples |
+| --- | --- |
+| What does passing mean? | [Whole decision](#an-executable-comparison) · [Referral](#catch-a-mistake-a-write-counter-misses) · [Missed exception](#would-these-cases-catch-the-missing-exception) |
+| How far can I shorten it? | [Next cut](#pick-the-next-cut) · [Paired losses](#when-the-higher-score-hides-a-broken-decision) · [Repeatability](#would-the-same-instruction-lose-to-itself) |
+| Does it survive a project change? | [Return to an earlier project](#catch-a-copied-implementation-on-return) · [Changed history](#when-the-same-screen-hides-an-intervening-change) · [Reordered inputs](#does-the-solution-depend-on-the-order-of-the-inputs) |
+| Does the room help? | [Space left](#how-much-space-remains-for-a-project) · [Local policy](#does-a-saved-paragraph-make-room-for-a-useful-local-rule) |
+| Can I trust the test? | [Missing response](#what-if-a-request-never-returns) · [Copied wording](#did-the-guide-give-away-the-exercise) · [Guessing](#can-a-reader-guess-the-answer) · [Blind readers](#when-reviewers-recognise-a-guide) |
+
+## Use the skill
+
 Copy the directory under `skills/` into your client's skill directory,
 or point your editor at its `SKILL.md`. The editor reads the protocol.
 The model doing the engineering work should see only its assigned
