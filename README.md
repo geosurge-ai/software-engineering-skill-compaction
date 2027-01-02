@@ -300,6 +300,39 @@ three arms. Omitting `--expect` lets you explore partial results
 without a completeness check. The program accepts prior judgements
 and cannot verify the prompt identities or the date of the assignment.
 
+## What if a request never returns?
+
+After exhausting the agreed recovery limit, preserve the gap as
+`?`. Here is a fictional example with a file editor. The original
+passed on save and the draft returned an unusable answer. The
+unaided request never returned. That missing control cannot erase
+the loss. On copy, neither guided answer is available.
+
+```console
+cargo run -q --release --example nonresponse -- --expect save,open,copy,rename 'save=?pi' 'open=mp?' 'copy=m??' 'rename=pmp'
+```
+
+| What the draft changed | Minimum | Maximum |
+| --- | ---: | ---: |
+| Gains over the original | 1 | 2 |
+| Losses against the original | 1 | 3 |
+| Losses on tasks where unaided also failed | 0 | 3 |
+
+The ranges show what remains possible if each gap could be either
+a pass or a failure. A recorded `i` is a failure under this scoring
+rule. Each endpoint can occur. The maxima need not occur together.
+For example, copy cannot contribute both a gain and a loss. These
+are counts for the frozen tasks, without a probability model for the
+missing replies. A gap does not demonstrate a timeout was harmless
+or entitle the observer to retry.
+
+This [example](examples/nonresponse.rs) requires the full assignment
+and one record per task. It exits with 2 for incomplete data even
+when a loss is certain. An invalid assignment also exits with 2
+and yields no counts. On complete data a loss returns 1 and no loss
+returns 0. The ordinary paired comparison continues to require
+confirmed answers.
+
 ## Would the same instruction lose to itself?
 
 Consider a fictional clock importer. Its four tasks cover a duplicate

@@ -38,6 +38,10 @@ archive and decision before each permitted replacement. Keep its
 original position, input, settings and limit. Count every submission
 against the budget. Stop at the agreed bound and mark any remaining
 gap unobserved. Also report the comparison excluding affected tasks.
+For each decision, give the smallest and largest loss counts still
+consistent with the observed answers. A missing control can leave
+an original-to-draft loss certain while leaving its cause unknown.
+Do not score a timeout as a received but unusable answer.
 
 Check each archive against the next submission. If attempts one and
 two time out at the same position, the third succeeds and both
