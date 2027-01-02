@@ -478,3 +478,31 @@ input descriptions. Remove shared harness instructions first.
 Numbers and repeated technical phrases can trigger a match. If a
 new task just retells a solved example, replace it **before** the
 trial. After results exist, keep the cases and report the limitation.
+
+## When reviewers recognise a guide
+
+The [reader exercise](skills/software-engineering-skill-compaction/references/blind-review.md)
+has an executable example. It joins two sets of fictional marks for
+the same answers, each with its own identifiers. Keep the keys and
+controls with the study owner. The exercise demonstrates scoring
+after review. It does not collect votes or hide example code from a
+reader who has access to the repository.
+
+```console
+cargo run --release --example readers
+```
+
+Each row shows whether both readers accepted the unaided answer,
+the original and the edit, in that order. The last two numbers
+show the change from original to edit according to each reader.
+Three of six requests need to be set aside. One response hints
+at the guide, a reader flagged an ambiguous task and a reader
+rejected a near miss for the wrong reason. Keep their marks even
+though they cannot contribute to the calibrated result.
+
+For the other three requests, requiring both readers gives the
+edit two wins and one loss. Each reader alone saw a tie overall.
+Using either whole reading per request gives a net change between
+−1 and +1. One better aggregate score cannot settle the disagreement
+or excuse the move that both readers judged worse. The test suite
+also checks missing, duplicated and shared identifiers.
