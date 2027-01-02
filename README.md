@@ -10,6 +10,7 @@ comparison and shows where a shorter version needs to stay in review.
 
 [Read the skill](skills/software-engineering-skill-compaction/SKILL.md) ·
 [Design a trial](skills/software-engineering-skill-compaction/references/protocol.md) ·
+[Copy the trial sheet](trial-sheet.md) ·
 [Check the readers](skills/software-engineering-skill-compaction/references/blind-review.md)
 
 Copy the directory under `skills/` into your client's skill directory,
