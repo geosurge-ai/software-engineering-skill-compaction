@@ -15,6 +15,8 @@ Keep recorded answers and the answer key outside the solver’s context.
 | --- | --- |
 | Guide, consumer, release and rollback target | |
 | Source revision and digest of the bytes the consumer receives | |
+| Same inventory before edits and actual previous release, if different | |
+| Shared overrides or project rules that might stop loading | |
 | Smallest behaviour whose loss would block adoption | |
 | Condition that makes the guidance inapplicable | |
 | Decision owned by each project and the owner to consult if absent | |
@@ -100,7 +102,8 @@ without counting them as independent projects.
 - Explain where the original beat the unaided control. Did the selected
   text preserve that advantage on the same pairs?
 - Give the measured change to the whole loaded context. Show project
-  instructions that now fit and any that still do not.
+  instructions that now fit and any that still do not. Show
+  editing savings and the total cost of upgrading separately.
 - List deviations, disagreements, unresolved failures, untouched
   obligations and assumptions that a receiving project must recheck.
 - Link the commands, private evidence, review owner and rollback target.

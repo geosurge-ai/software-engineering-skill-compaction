@@ -6,6 +6,13 @@ Pin the reviewed source, harness, model settings and deployment configuration. E
 
 Measure the input the consumer pays for. Sum uncached input, cache reads and cache creation only when the counters are disjoint. Subtract the same task without the instruction. Also measure discovery, mandatory dependencies counted once, and realistic project additions. Compare like with like. Report missing counters as unknown. Removing a paragraph saves no context if the loader immediately reads its replacement.
 
+If the release also adds subjects, changes defaults or moves a
+decision between owners, measure two baselines. Compare the same
+inventory before and after the edit. Separately compare the actual
+upgrade from the previous release. Check that the right rules
+still load for each project. Preserve the old dependency lock,
+overrides and startup path for rollback.
+
 ## Build the trial before looking at outcomes
 
 1. Ask a separate designer with the original contract to prepare realistic tasks in different domains. Keep these out of the editor’s context. Split by mechanism or application, then by seed. Shuffling constants or answers alone provides another repetition.

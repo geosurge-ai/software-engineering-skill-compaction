@@ -18,7 +18,7 @@ comparison and shows where a shorter version needs to stay in review.
 | What does passing mean? | [Whole decision](#an-executable-comparison) · [Referral](#catch-a-mistake-a-write-counter-misses) · [Missed exception](#would-these-cases-catch-the-missing-exception) |
 | How far can I shorten it? | [Next cut](#pick-the-next-cut) · [Paired losses](#when-the-higher-score-hides-a-broken-decision) · [Repeatability](#would-the-same-instruction-lose-to-itself) |
 | Does it survive a project change? | [Return to an earlier project](#catch-a-copied-implementation-on-return) · [Changed history](#when-the-same-screen-hides-an-intervening-change) · [Reordered inputs](#does-the-solution-depend-on-the-order-of-the-inputs) |
-| Does the room help? | [Space left](#how-much-space-remains-for-a-project) · [Local policy](#does-a-saved-paragraph-make-room-for-a-useful-local-rule) |
+| Does the room help? | [Space left](#how-much-space-remains-for-a-project) · [Upgrade cost](#can-an-edit-save-tokens-while-the-upgrade-costs-more) · [Local policy](#does-a-saved-paragraph-make-room-for-a-useful-local-rule) |
 | Can I trust the test? | [Missing response](#what-if-a-request-never-returns) · [Copied wording](#did-the-guide-give-away-the-exercise) · [Guessing](#can-a-reader-guess-the-answer) · [Blind readers](#when-reviewers-recognise-a-guide) |
 
 ## Use the skill
@@ -478,6 +478,39 @@ reading is missing, keep the same work order and its position.
 The example rejects missing, duplicate and malformed work orders
 with exit code 2. A complete calculation exits with 0 even if a
 task exceeds the allowance.
+
+## Can an edit save tokens while the upgrade costs more?
+
+A fictional mapping editor adds support for twelve file formats.
+A new list of import rules goes into every session. An editor
+shortens each entry. Does the upgrade leave more space for the
+studio's own colour profiles?
+
+Keep the same 600-token allowance, tasks, unaided readings and
+proposed files in both comparisons. First compare with the new
+inventory before shortening. Then compare with the release the
+studio actually uses.
+
+```console
+cargo run --release --example room -- 600 A=20+0+0/720+0+0/560+0+0 B=40+0+0/730+0+0/590+0+0 C=60+0+0/770+0+0/600+0+0
+cargo run --release --example room -- 600 A=20+0+0/420+0+0/560+0+0 B=40+0+0/460+0+0/590+0+0 C=60+0+0/460+0+0/600+0+0
+```
+
+| Comparison with the same proposal | A saved | B saved | C saved | Median saved |
+| --- | ---: | ---: | ---: | ---: |
+| Expanded inventory before edits | 160 | 140 | 170 | 160 |
+| Installed release | −140 | −130 | −140 | −140 |
+
+The edit saves 160 tokens at the median. Upgrading still costs
+the studio 140 extra tokens at the median. A complete 100-token
+colour profile fit in all three old sessions. The new ones leave
+only 60, 50 and 60 tokens. The team must change what loads or
+choose how to retrieve the profile. Test the final request before
+recommending the change.
+
+Keep the old lock and the studio's rules. Check any change to
+which layer can supply local policy. An old override that no
+longer loads can also make a measurement look cheaper.
 
 ## Does a saved paragraph make room for a useful local rule?
 
