@@ -192,3 +192,17 @@ Show every application but count a duty once. State how repeated cases
 combine before making requests. Report the intended failure separately
 from unrelated wrong answers and unusable results. A perfect score on
 another part of the guide cannot resolve an untested disagreement.
+
+## Measure clues in supplied answers
+
+Before seeing the outcomes, name mechanical ways to choose an answer.
+For example, pick the longest or shortest reply, or the one sharing
+the most distinct words with the question. Separately, try word
+overlap with the original guide. Give a tied key its share of a point.
+Avoid using a fixed order to break ties. Compare each rule with uniform
+guessing and with the model's performance without guidance.
+
+On cases where every guide-free shortcut misses, did the unaided
+model still answer correctly? Local facts may give away the decision.
+Preserve unusable replies and repeat on complete pairs. These checks
+can identify a weak task. They cannot say how the model reasoned.

@@ -608,3 +608,34 @@ Using either whole reading per request gives a net change between
 −1 and +1. One better aggregate score cannot settle the disagreement
 or excuse the move that both readers judged worse. The test suite
 also checks missing, duplicated and shared identifiers.
+
+## Can a reader guess the answer?
+
+The [clue check](examples/clues.rs) compares four simple ways to pick
+one of three options. Only the last rule needs the original guide.
+The example contains fictional delivery and maintenance decisions.
+
+```console
+cargo run --release --example clues -- --demo
+cargo run --release --example clues < private-questions.tsv
+```
+
+With the demo the longest option wins once and shares a three-way tie.
+Its expected score is 8/6 correct in three decisions. Uniform guessing
+averages one. The third key is neither extreme in length and overlaps
+the question less than another option. The original guide supplies
+exact matching words. A reader might pass by copying.
+
+For your own data, give six tab-separated fields per line without a
+header. Put the key (1, 2 or 3) first, then the question including
+the work order, the three choices and finally the original guide.
+Use UTF-8 and replace embedded tabs and line breaks with spaces.
+The limit is 1,024 decisions and one MiB of standard input. Invalid
+data stops the comparison with status 2. Success means a report
+was produced. There is no passing threshold.
+
+The check counts alphanumeric words in lower case. Overlap counts
+distinct words shared with the question or the original. A sole key
+gets six sixths, a two-way tie three and a three-way tie two. An
+excluded key gets zero. Numbering starts at one. Keep this file and
+all answer keys outside the solver's workspace.
