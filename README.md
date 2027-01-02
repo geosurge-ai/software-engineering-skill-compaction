@@ -444,3 +444,37 @@ with the reference. Code 2 means the comparison could not run.
 The example checks every possible permutation in its tests.
 A difference in one pair can also come from ordinary run variation.
 Test the same order twice as a control before attributing it to order.
+
+## Did the guide give away the exercise?
+
+The exercise writer and editor can work separately and still use
+the same example. Run the demonstration, then compare one previous
+text with one new task. Use local, stable UTF-8 files of at most
+256 KiB and at least four words each.
+
+```console
+cargo run --release --example phrases -- --demo
+cargo run --release --example phrases -- original-guide.md transfer-task.txt
+cargo run --release --example phrases -- development-task.txt transfer-task.txt
+```
+
+The demonstration uses an order with a delayed receipt. A copied
+instruction shares six of the task’s fifteen distinct four-word
+sequences. The first nine-word match begins at word four of the
+task and word seven of the guide. A paraphrase of that very same
+suggestion shares none. Both exercises could give the decision
+away. The demonstration returns success after showing both results.
+
+With two files, the second is the task. The program lowercases
+alphanumeric words and treats all other characters as separators.
+It reports counts and one-based word positions without printing
+either text. Exit status 1 asks for inspection when nine successive
+words match or at least one quarter of the task’s distinct four-word
+sequences also occur in the reference. Status 0 means neither
+threshold was met. Status 2 indicates an input error.
+
+Compare the bare question and then all solver-visible choices or
+input descriptions. Remove shared harness instructions first.
+Numbers and repeated technical phrases can trigger a match. If a
+new task just retells a solved example, replace it **before** the
+trial. After results exist, keep the cases and report the limitation.

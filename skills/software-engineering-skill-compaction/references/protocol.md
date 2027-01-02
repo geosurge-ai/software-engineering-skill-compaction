@@ -116,3 +116,15 @@ the old losses first. Was the new original still right? Was the selected
 file right? If both missed, there is still a failure to inspect.
 Reusing a known task cannot provide a fresh holdout. Never use that
 diagnostic to pick another candidate.
+
+## Check whether the task gives away a decision
+
+Compare the question on its own and then with its choices against
+each guide, teaching example and earlier task. Inspect long repeated
+phrases. Compare the story, actors, evidence and decision separately.
+A paraphrase can preserve the entire solution. Conversely, repeated
+terms may simply describe a required interface. A reviewer who sees
+only the instructions and a new task should try to solve it by
+copying or renaming an example. Retain the finding, including any
+repair made before the first answer. A later discovery limits what
+the existing scores can establish.
