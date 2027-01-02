@@ -56,6 +56,7 @@ test that rejects both the shortcut and the reference needs repair.
 | Absolute requirements, tolerable losses, hard vetoes and stopping rule | |
 | Transfer and reserve IDs, who may unseal them and when | |
 | Discovery, automatic dependencies and actual loading paths to measure | |
+| Fixed allowance, local note order, retrieval evidence and deadline | |
 | Token counters, how to avoid double counting and what stays unknown | |
 | Budget in requests, time, concurrent workers and charges | |
 | Per-attempt deadline, progress signal, permitted replacement and limit | |

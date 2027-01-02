@@ -469,6 +469,42 @@ The example rejects missing, duplicate and malformed work orders
 with exit code 2. A complete calculation exits with 0 even if a
 task exceeds the allowance.
 
+## Does a saved paragraph make room for a useful local rule?
+
+The [page planner](examples/pages.rs) tests the allocation itself.
+Suppose a dispatch project needs page three. The original shared
+instructions take 5,200 bytes. The draft takes 2,700. The common
+allowance is 8,192 bytes. Four complete pages cost 1,200, 1,150,
+1,190 and 1,800 bytes, including separators. Supply these values
+in the following order.
+
+```console
+cargo run --release --example pages -- 8192 5200 2700 3 1200 1150 1190 1800
+```
+
+| Packet | Shared instructions | Pages | Bytes | Page three |
+|---|---|---:|---:|---|
+| A | Original | 1–2 | 7,550 | Omitted |
+| B | Draft | 1–4 | 8,040 | Supplied |
+| C | Draft | 1–2 | 5,050 | Omitted |
+| D | Original | 1–4 | 10,540 | Supplied |
+| E | None | 1–2 | 2,350 | Omitted |
+
+The shorter draft lets the packet **grow** by 490 bytes while
+supplying two more pages. D exceeds the allowance by 2,348 bytes.
+Use it only if the real client can carry it. Compare A with C and
+D with B to hold the local material constant. Compare A with D and
+C with B to hold the guide constant. A against E tests whether the
+guide helps with those pages. A against B measures the whole change.
+
+The program reads only sizes. It never opens a page or calls a
+model. Give it one-based page numbers and 1–4,096 page sizes,
+each value between 1 and 4,294,967,295. An invalid request returns
+status 2. A calculation returns 0 even if a diagnostic packet
+exceeds the allowance. Count separators once. This calculation
+uses additive byte counts. Verify token costs on the assembled
+input with the real loader.
+
 ## Does the solution depend on the order of the inputs?
 
 Give the same decision to two fresh sessions. In the second request,

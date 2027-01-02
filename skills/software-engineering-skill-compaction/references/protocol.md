@@ -126,6 +126,24 @@ directions. Missing readings leave affected differences unknown.
 Repeat after adding representative local instructions. Label
 reconstructed inputs and actual loader measurements separately.
 
+## Test what the recovered space buys
+
+Freeze local notes and their order. Fit complete notes under each
+header without favouring the target. Cross each header with both
+sets of notes. Include a notes-only control. Mark any artificial
+packet that exceeds the allowance. Keep identical inputs as
+variation checks. Compare real allocations separately from pairs
+with the same notes or header.
+
+If work needs a particular note, offer the same retrieval tool in
+each condition. Score exact answers and answers supported by a note
+received before submission separately. A concurrent lookup can
+finish too late. Try a correct guess, a wrong page, a late result
+and a failed first answer followed by a correction. Record calls,
+input cost and outcomes with no lookup. Separate newly supplied
+notes from those already available. Access alone cannot establish
+what a reader used.
+
 ## Check a correction without selecting on old failures
 
 Preserve the previous decision, prompt and answer, including failures.
